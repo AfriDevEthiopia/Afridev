@@ -140,6 +140,9 @@ export const metadata: Metadata = {
     icon: "/icon.svg",
     apple: "/icon.svg",
   },
+  other: {
+    "google-adsense-account": "ca-pub-3587873357935808",
+  },
 };
 
 export const viewport: Viewport = {
@@ -155,19 +158,20 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} overflow-x-hidden`} style={{ colorScheme: "light" }}>
       <head>
         <meta name="color-scheme" content="light" />
-        <meta name="google-adsense-account" content="ca-pub-3587873357935808" />
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3587873357935808"
-          crossOrigin="anonymous"
-        />
+      </head>
+      <body className="min-h-screen overflow-x-hidden font-sans antialiased">
+        {/* JSON-LD in the body avoids head <script> collisions with AdSense injects during hydration. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-      </head>
-      <body className="min-h-screen overflow-x-hidden font-sans antialiased">
         {children}
+        {/* Load AdSense after hydration so its injected rum scripts cannot mismatch SSR HTML. */}
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3587873357935808"
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
         {/* First-party visitor analytics (no cookies, no third parties) */}
         <Script
           src="https://talent.afridev.io/api/v1/va/script.js"

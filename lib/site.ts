@@ -15,6 +15,8 @@ export const LINKS = {
   careers: "https://talent.afridev.io",
   founder: "https://tamiratkebede.com",
   introVideoId: "DOEM7pu9shU",
+  /** Footer Advertisement slot — hosted on YouTube for performance */
+  adVideoId: "kt2XV_8_MRM",
 };
 
 /** Shared by the contact form and the booking modal */
