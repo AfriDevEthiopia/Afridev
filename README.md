@@ -551,22 +551,11 @@ Visit `http://localhost:3000` to test the production build.
 
 ### Deployment Options
 
-#### Option 1: Vercel (Recommended)
+#### Production (VPS)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
-
-1. Push code to GitHub/GitLab/Bitbucket
-2. Import project in Vercel
-3. Add environment variables:
-   - `OPENAI_API_KEY`
-4. Deploy!
-
-**Vercel automatically handles:**
-- Automatic deployments on push
-- Preview deployments for PRs
-- Edge functions for API routes
-- Image optimization
-- Analytics
+www.afridev.io runs on a VPS: nginx in front of `next start`, managed by PM2 as `afridev-web`.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and, if that passes,
+deploys the commit to the server over SSH. It can also be started by hand from the Actions tab.
 
 #### Option 2: Docker
 
@@ -878,7 +867,6 @@ If you're still stuck:
 
 ### Useful Tools
 
-- [Vercel](https://vercel.com/) - Deployment platform
 - [Figma](https://www.figma.com/) - Design tool
 - [Postman](https://www.postman.com/) - API testing
 - [Lighthouse](https://developers.google.com/web/tools/lighthouse) - Performance auditing
@@ -974,7 +962,6 @@ SOFTWARE.
 Special thanks to:
 
 - **Next.js Team** - For the amazing framework
-- **Vercel** - For hosting and deployment platform
 - **OpenAI** - For AI capabilities
 - **Motion Team** - For beautiful animations
 - **next-intl Contributors** - For internationalization support

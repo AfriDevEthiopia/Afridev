@@ -1,7 +1,5 @@
 import Image from "next/image";
-import { UpworkRankBadge } from "@/components/layout/upwork-rank-badge";
 import { LINKS } from "@/lib/site";
-import { FooterAd } from "./footer-ad";
 import { GithubIcon, InstagramIcon, LinkedinIcon, TiktokIcon, UpworkIcon, XIcon, YoutubeIcon } from "./icons";
 
 const COLUMNS = [
@@ -45,8 +43,6 @@ const SOCIAL = [
 
 export function SiteFooter() {
   return (
-    <>
-    <FooterAd />
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-2 sm:gap-12 sm:px-8 sm:py-16 md:grid-cols-4 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
@@ -78,7 +74,7 @@ export function SiteFooter() {
         {COLUMNS.map((column) => (
           <div key={column.title}>
             <p className="text-[13px] font-semibold text-foreground">{column.title}</p>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-3 space-y-1">
               {column.links.map((link) => (
                 <li key={link.label}>
                   <a
@@ -87,7 +83,7 @@ export function SiteFooter() {
                     data-afd-prop-to={link.label}
                     data-afd-prop-location="footer"
                     {...(link.label === "Book a call" ? { "data-afd-book": "" } : {})}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </a>
@@ -99,14 +95,10 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
           <p className="text-xs text-muted-foreground sm:text-[13px]">© {new Date().getFullYear()} AfriDev. All rights reserved.</p>
-          <div className="max-w-full overflow-hidden">
-            <UpworkRankBadge className="min-h-[40px]" />
-          </div>
         </div>
       </div>
     </footer>
-    </>
   );
 }

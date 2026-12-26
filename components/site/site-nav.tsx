@@ -1,19 +1,39 @@
 "use client";
 
+import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
+import * as m from "motion/react-m";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { EASE, prefersReducedMotion } from "@/lib/motion";
 import { LINKS, NAV_ITEMS } from "@/lib/site";
 import { CloseIcon, MenuIcon } from "./icons";
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // The section crossing the upper part of the screen is the current one
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const href = `#${target.id}`;
+          if (isIntersecting) setActive(href);
+          else setActive((current) => (current === href ? "" : current));
+        }
+      },
+      { rootMargin: "-30% 0px -69% 0px" },
+    );
+    document.querySelectorAll("main > section[id]").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -44,7 +64,8 @@ export function SiteNav() {
                   href={item.href}
                   data-afd-event="nav_click"
                   data-afd-prop-to={item.label}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-body transition-colors hover:text-foreground"
+                  aria-current={active === item.href ? "location" : undefined}
+                  className="relative rounded-lg px-3 py-2 text-sm font-medium text-body transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-[var(--ease-calm)] hover:text-foreground aria-[current]:text-foreground aria-[current]:after:scale-x-100"
                 >
                   {item.label}
                 </a>
@@ -59,7 +80,7 @@ export function SiteNav() {
               data-afd-prop-cta="hire"
               data-afd-prop-location="nav"
               data-afd-book=""
-              className="hidden h-10 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover md:inline-flex"
+              className="hidden h-10 items-center rounded-xl bg-primary px-4 text-sm font-semibold text-white transition hover:bg-primary-hover active:scale-[0.98] md:inline-flex"
             >
               Book a call
             </a>
@@ -69,49 +90,63 @@ export function SiteNav() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="rounded-lg p-2.5 text-foreground md:hidden"
+              className="relative rounded-lg p-2.5 text-foreground md:hidden"
             >
-              {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
+              <MenuIcon className={`h-5 w-5 transition duration-200 ${open ? "rotate-45 opacity-0" : ""}`} />
+              <CloseIcon className={`absolute inset-2.5 h-5 w-5 transition duration-200 ${open ? "" : "-rotate-45 opacity-0"}`} />
             </button>
           </div>
         </div>
 
-        {open && (
-          <div id="mobile-menu" className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-border px-2 pb-3 pt-2 md:hidden">
-            <ul>
-              {NAV_ITEMS.map((item) => (
-                <li key={item.label}>
+        <LazyMotion features={domAnimation} strict>
+          <AnimatePresence initial={false}>
+            {open && (
+              <m.div
+                id="mobile-menu"
+                className="overflow-hidden md:hidden"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: prefersReducedMotion() ? 0 : 0.25, ease: EASE }}
+              >
+                <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-border px-2 pb-3 pt-2">
+                  <ul>
+                    {NAV_ITEMS.map((item) => (
+                      <li key={item.label}>
+                        <a
+                          href={item.href}
+                          data-afd-event="nav_click"
+                          data-afd-prop-to={item.label}
+                          onClick={() => setOpen(false)}
+                          className="block rounded-lg px-3 py-3 text-[15px] font-medium text-foreground hover:bg-tint"
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                   <a
-                    href={item.href}
-                    data-afd-event="nav_click"
-                    data-afd-prop-to={item.label}
+                    href="#contact"
+                    data-afd-event="cta_click"
+                    data-afd-prop-cta="hire"
+                    data-afd-prop-location="mobile_nav"
+                    data-afd-book=""
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-3 py-3 text-[15px] font-medium text-foreground hover:bg-tint"
+                    className="mt-2 flex h-11 items-center justify-center rounded-xl bg-primary text-[15px] font-semibold text-white"
                   >
-                    {item.label}
+                    Book a call
                   </a>
-                </li>
-              ))}
-            </ul>
-            <a
-              href="#contact"
-              data-afd-event="cta_click"
-              data-afd-prop-cta="hire"
-              data-afd-prop-location="mobile_nav"
-              data-afd-book=""
-              onClick={() => setOpen(false)}
-              className="mt-2 flex h-11 items-center justify-center rounded-xl bg-primary text-[15px] font-semibold text-white"
-            >
-              Book a call
-            </a>
-            <a
-              href={`mailto:${LINKS.email}`}
-              className="mt-2 block py-2 text-center text-sm text-muted-foreground"
-            >
-              {LINKS.email}
-            </a>
-          </div>
-        )}
+                  <a
+                    href={`mailto:${LINKS.email}`}
+                    className="mt-2 block py-2 text-center text-sm text-muted-foreground"
+                  >
+                    {LINKS.email}
+                  </a>
+                </div>
+              </m.div>
+            )}
+          </AnimatePresence>
+        </LazyMotion>
       </nav>
     </div>
   );

@@ -25,19 +25,19 @@ export function Work() {
           eyebrow="Our work"
           id="work-title"
           title="Products we’ve shipped"
-          description="A selection of recent client work across AI, web and mobile."
+          description="A selection of recent client work across AI and web."
         />
         <ul className="mt-12 grid gap-x-8 gap-y-12 sm:mt-14 sm:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
           {projects.map((project, index) => (
-            <li key={project.id}>
+            <li key={project.id} data-reveal="">
               <a href={project.link} target="_blank" rel="noopener noreferrer" data-afd-event="project_open" data-afd-prop-project={project.title} className="group block">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-tint sm:aspect-[16/9] lg:aspect-[2/1]">
+                <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-tint">
                   <Image
                     src={project.image}
                     alt={`${project.title} product screenshot`}
                     fill
                     sizes="(min-width: 640px) 560px, 100vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                    className="object-cover object-top transition-transform duration-500 ease-[var(--ease-calm)] group-hover:scale-[1.03]"
                     priority={index < 2}
                   />
                 </div>
@@ -48,7 +48,7 @@ export function Work() {
                 <p className="mt-2 text-sm leading-relaxed text-body sm:text-[15px]">{project.description}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-text">
                   <span className="break-all sm:break-normal">Visit {new URL(project.link).hostname.replace(/^www\./, "")}</span>
-                  <ExternalIcon className="h-3.5 w-3.5 shrink-0" />
+                  <ExternalIcon className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
               </a>
             </li>

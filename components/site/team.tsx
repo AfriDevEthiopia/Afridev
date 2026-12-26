@@ -8,8 +8,8 @@ export function Team() {
     <section id="team" data-afd-section="team" aria-labelledby="team-title" className="border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-28 md:grid-cols-[1.15fr_1fr] md:gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         <div>
-          <SectionHeading eyebrow="The team" id="team-title" title="A note from our founder" />
-          <figure className="mt-8 sm:mt-10">
+          <SectionHeading eyebrow="Founder" id="team-title" title="A note from our founder" />
+          <figure data-reveal="" className="mt-8 sm:mt-10">
             <blockquote className="text-lg font-medium leading-[1.5] tracking-[-0.01em] text-foreground text-pretty sm:text-2xl">
               “{FOUNDER_NOTE.quote}”
             </blockquote>
@@ -31,7 +31,7 @@ export function Team() {
           </figure>
         </div>
 
-        <aside className="rounded-2xl border border-border bg-surface p-6 sm:p-8 md:self-end">
+        <aside data-reveal="" className="rounded-2xl border border-border bg-surface p-6 sm:p-8 md:self-end">
           <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-primary-text">Careers</p>
           <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">We’re hiring engineers</h3>
           <p className="mt-2.5 text-sm leading-relaxed text-body sm:mt-3 sm:text-[15px]">

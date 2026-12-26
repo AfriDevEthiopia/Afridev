@@ -15,8 +15,6 @@ export const LINKS = {
   careers: "https://talent.afridev.io",
   founder: "https://tamiratkebede.com",
   introVideoId: "DOEM7pu9shU",
-  /** Footer Advertisement slot — hosted on YouTube for performance */
-  adVideoId: "kt2XV_8_MRM",
 };
 
 /** Shared by the contact form and the booking modal */
@@ -45,7 +43,7 @@ export const TRACK_RECORD = [
   { value: "Top Rated", label: "Upwork agency status" },
   { value: "100%", label: "Job success score" },
   { value: "16", label: "Client projects delivered" },
-  { value: "2–10", label: "People on the team" },
+  { value: "7", label: "Engineers on the team" },
 ];
 
 export const SERVICES = [

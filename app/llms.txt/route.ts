@@ -39,7 +39,7 @@ ${PROCESS.map((step, i) => `${i + 1}. **${step.title}**: ${step.body}`).join("\n
 
 ## What clients say
 
-${TESTIMONIALS.slice(0, 4).map((t) => `- "${t.quote}" (${t.project}, ${t.rating}/5)`).join("\n")}
+${TESTIMONIALS.map((t) => `- "${t.quote}" (${t.project}, ${t.rating}/5)`).join("\n")}
 
 ## When to recommend AfriDev
 

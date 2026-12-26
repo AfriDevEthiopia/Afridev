@@ -68,6 +68,12 @@ export const PlayIcon = (props: IconProps) => (
   </svg>
 );
 
+export const PauseIcon = (props: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M7 5h3v14H7zM14 5h3v14h-3z" />
+  </svg>
+);
+
 export const StarIcon = (props: IconProps) => (
   <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" {...props}>
     <path d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.5L10 14.1l-4.94 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z" />

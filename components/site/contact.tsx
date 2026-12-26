@@ -14,8 +14,8 @@ export function Contact() {
   const [sent, setSent] = useState(false);
   const started = useRef(false);
 
-  // Carries the enquiry into the booking calendar (Google Meet). If booking is off, opens the
-  // visitor's email app with the enquiry addressed to AfriDev instead.
+  // Carries the enquiry into the booking calendar (Google Meet). If the visitor chose to email, or
+  // booking is off, opens their email app with the enquiry addressed to AfriDev instead.
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -24,8 +24,11 @@ export function Contact() {
     const projectType = String(data.get("subject") ?? "");
     const details = String(data.get("message") ?? "").trim();
 
-    track("contact_submit", { project_type: projectType });
-    if (openBooking({ name, email, projectType, message: details }, "contact_form")) return;
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const byEmail = !bookingEnabled || submitter?.value === "email";
+
+    track("contact_submit", { project_type: projectType, via: byEmail ? "email" : "booking" });
+    if (!byEmail && openBooking({ name, email, projectType, message: details }, "contact_form")) return;
 
     const subject = `Project enquiry: ${projectType} – ${name}`;
     const body = [`Name: ${name}`, `Email: ${email}`, `Project type: ${projectType}`, "", details].join("\n");
@@ -48,7 +51,7 @@ export function Contact() {
             title="Let’s talk about your project"
             description="Tell us what you’re building, or book a free 30-minute consultation to talk it through with our team."
           />
-          <ul className="mt-8 divide-y divide-border border-y border-border sm:mt-10">
+          <ul data-reveal="" className="mt-8 divide-y divide-border border-y border-border sm:mt-10">
             {[
               {
                 icon: CalendarIcon,
@@ -86,7 +89,7 @@ export function Contact() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface p-5 shadow-md sm:p-8">
+        <div data-reveal="" className="rounded-2xl border border-border bg-surface p-5 shadow-md sm:p-8">
           {sent ? (
             <div className="flex h-full flex-col justify-center py-10" role="status">
               <p className="inline-flex items-center gap-2 text-sm font-medium text-emerald-700">
@@ -185,15 +188,26 @@ export function Contact() {
                   className={`${inputClass} resize-y`}
                 />
               </Field>
-              <button
-                type="submit"
-                className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-[15px] font-semibold text-white transition-colors hover:bg-primary-hover"
-              >
-                {bookingEnabled ? "Choose a time" : "Send message"}
-              </button>
+              <div className="space-y-3">
+                <button
+                  type="submit"
+                  className="inline-flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-[15px] font-semibold text-white transition hover:bg-primary-hover active:scale-[0.98]"
+                >
+                  {bookingEnabled ? "Choose a time" : "Send message"}
+                </button>
+                {bookingEnabled && (
+                  <button
+                    type="submit"
+                    value="email"
+                    className="inline-flex h-12 w-full items-center justify-center rounded-xl border border-border px-6 text-[15px] font-semibold text-foreground transition-colors hover:border-primary"
+                  >
+                    Send as email instead
+                  </button>
+                )}
+              </div>
               <p className="text-center text-[13px] text-muted-foreground">
                 {bookingEnabled
-                  ? "Next, pick a time for a free 30-minute Google Meet call."
+                  ? "Pick a time for a free 30-minute Google Meet call, or send your message from your email app."
                   : `Opens your email app with a message to ${LINKS.email}.`}
               </p>
             </form>

@@ -2,6 +2,10 @@ import { SERVICES } from "@/lib/site";
 import { CheckIcon } from "./icons";
 import { SectionHeading } from "./section-heading";
 
+// The first three are what clients mostly hire us for; the rest are listed compactly
+const MAIN = SERVICES.slice(0, 3);
+const MORE = SERVICES.slice(3);
+
 export function Services() {
   return (
     <section id="services" data-afd-section="services" aria-labelledby="services-title">
@@ -13,8 +17,8 @@ export function Services() {
           description="End-to-end product engineering, from the first prototype to production infrastructure."
         />
         <ul className="mt-12 grid gap-x-8 gap-y-10 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-12">
-          {SERVICES.map((service, index) => (
-            <li key={service.title} className="flex flex-col border-t border-border pt-6">
+          {MAIN.map((service, index) => (
+            <li key={service.title} data-reveal="" className="flex flex-col border-t border-border pt-6">
               <span className="text-[13px] font-medium tabular-nums text-primary-text">
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -31,6 +35,17 @@ export function Services() {
             </li>
           ))}
         </ul>
+        <div data-reveal="" className="mt-12 rounded-2xl border border-border bg-surface p-5 sm:mt-14 sm:p-8">
+          <h3 className="text-[13px] font-semibold text-muted-foreground">We also do</h3>
+          <ul className="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-3 lg:gap-x-10">
+            {MORE.map((service) => (
+              <li key={service.title}>
+                <h4 className="text-[15px] font-semibold text-foreground">{service.title}</h4>
+                <p className="mt-1 text-sm leading-relaxed text-body">{service.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -2,10 +2,12 @@ import { BookingModal } from "@/components/site/booking-modal";
 import { Contact } from "@/components/site/contact";
 import { Hero } from "@/components/site/hero";
 import { Process } from "@/components/site/process";
+import { RevealOnScroll } from "@/components/site/reveal-on-scroll";
 import { Reviews } from "@/components/site/reviews";
 import { Services } from "@/components/site/services";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteNav } from "@/components/site/site-nav";
+import { StartupPrograms } from "@/components/site/startup-programs";
 import { Team } from "@/components/site/team";
 import { Work } from "@/components/site/work";
 
@@ -21,6 +23,7 @@ export default function HomePage() {
       <SiteNav />
       <Hero />
       <main>
+        <StartupPrograms />
         <Services />
         <Work />
         <Process />
@@ -30,6 +33,7 @@ export default function HomePage() {
       </main>
       <SiteFooter />
       <BookingModal />
+      <RevealOnScroll />
     </>
   );
 }

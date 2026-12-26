@@ -1,7 +1,10 @@
 "use client";
 
+import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
+import * as m from "motion/react-m";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { track } from "@/lib/analytics";
+import { EASE, prefersReducedMotion } from "@/lib/motion";
 import { PROJECT_TYPES } from "@/lib/site";
 
 /**
@@ -205,8 +208,6 @@ export function BookingModal() {
     }
   };
 
-  if (!open) return null;
-
   // Month grid (weeks start on Monday)
   const first = new Date(month.y, month.m, 1);
   const lead = (first.getDay() + 6) % 7;
@@ -218,150 +219,186 @@ export function BookingModal() {
   const monthName = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(first);
   const daySlots = day ? byDay.get(day) || [] : [];
 
+  // Phones: a sheet from the bottom. Larger screens: a short fade and scale.
+  const still = prefersReducedMotion();
+  const phone = typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
+  const away = phone ? { y: "100%" } : { opacity: 0, scale: 0.97, y: 10 };
+  const stepMotion = {
+    initial: { opacity: 0, x: step === "pick" ? -16 : 16 },
+    animate: { opacity: 1, x: 0 },
+    exit: { opacity: 0 },
+    transition: { duration: still ? 0 : 0.2, ease: EASE },
+  };
+
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="booking-title"
-        tabIndex={-1}
-        className="flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-hidden bg-surface shadow-xl outline-none sm:max-h-[90vh] sm:rounded-2xl"
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
-          <div>
-            <h2 id="booking-title" className="text-lg font-semibold tracking-tight text-foreground">
-              {step === "done" ? "Request sent" : "Book a free 30-minute call"}
-            </h2>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">Google Meet · Free, no commitment</p>
-          </div>
-          <button type="button" onClick={close} aria-label="Close" className="-mr-2 flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-tint hover:text-foreground">
-            <span aria-hidden="true" className="text-xl leading-none">×</span>
-          </button>
-        </div>
-
-        <div className="overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
-          {step === "pick" && (
-            <div className="grid gap-6 md:grid-cols-[1.1fr_1fr]">
-              <div>
-                <div className="mb-3 flex items-center justify-between">
-                  <p className="text-sm font-semibold text-foreground">{monthName}</p>
-                  <div className="flex gap-1">
-                    <button type="button" aria-label="Previous month" disabled={!canGoBack} onClick={() => setMonth(({ y, m }) => (m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 }))} className="h-9 w-9 rounded-lg border border-border text-foreground disabled:opacity-40">‹</button>
-                    <button type="button" aria-label="Next month" onClick={() => setMonth(({ y, m }) => (m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 }))} className="h-9 w-9 rounded-lg border border-border text-foreground">›</button>
-                  </div>
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {open && (
+          <m.div
+            key="booking"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: still ? 0 : 0.2 }}
+            className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && close()}>
+            <m.div
+              ref={dialogRef}
+              initial={away}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={away}
+              transition={{ duration: still ? 0 : phone ? 0.35 : 0.25, ease: EASE }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="booking-title"
+              tabIndex={-1}
+              className="flex max-h-[100dvh] w-full max-w-3xl flex-col overflow-hidden bg-surface shadow-xl outline-none sm:max-h-[90vh] sm:rounded-2xl"
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
+                <div>
+                  <h2 id="booking-title" className="text-lg font-semibold tracking-tight text-foreground">
+                    {step === "done" ? "Request sent" : "Book a free 30-minute call"}
+                  </h2>
+                  <p className="mt-0.5 text-[13px] text-muted-foreground">Google Meet · Free, no commitment</p>
                 </div>
-                <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                  {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-                    <span key={d} className="py-1">{d}</span>
-                  ))}
-                </div>
-                <div className={`mt-1 grid grid-cols-7 gap-1 ${loading ? "opacity-50" : ""}`} aria-busy={loading}>
-                  {cells.map((d, i) => {
-                    if (d === null) return <span key={`b${i}`} />;
-                    const key = ymd(month.y, month.m, d);
-                    const available = (byDay.get(key)?.length ?? 0) > 0;
-                    const selected = day === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        disabled={!available}
-                        aria-pressed={selected}
-                        aria-label={`${d} ${monthName}${available ? "" : ", no times"}`}
-                        onClick={() => {
-                          setDay(key);
-                          setSlot(null);
-                        }}
-                        className={`aspect-square rounded-xl text-sm font-medium transition-colors ${
-                          selected ? "bg-primary text-white" : available ? "bg-primary-soft text-primary-text hover:bg-primary hover:text-white" : "text-muted-foreground/50"
-                        } ${key === todayKey && !selected ? "ring-1 ring-border-strong" : ""}`}
-                      >
-                        {d}
-                      </button>
-                    );
-                  })}
-                </div>
-                <label className="mt-4 block text-[12px] text-muted-foreground">
-                  Times shown in
-                  <select value={tz} onChange={(e) => setTz(e.target.value)} className="mt-1 block w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-[13px] text-foreground">
-                    {timeZones.map((z) => (
-                      <option key={z} value={z}>{z.replace(/_/g, " ")}</option>
-                    ))}
-                  </select>
-                </label>
+                <button type="button" onClick={close} aria-label="Close" className="-mr-2 flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-tint hover:text-foreground">
+                  <span aria-hidden="true" className="text-xl leading-none">×</span>
+                </button>
               </div>
 
-              <div aria-live="polite">
-                {loadError && <p className="mb-3 rounded-xl bg-danger/10 px-3 py-2 text-[13px] text-danger">{loadError}</p>}
-                {!day ? (
-                  <p className="text-sm text-muted-foreground">{loading ? "Loading times…" : slots.length || loadError ? "Pick a highlighted day to see times." : "No times are open this month. Try the next one."}</p>
-                ) : (
-                  <>
-                    <p className="mb-3 text-sm font-semibold text-foreground">
-                      {new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`))}
-                    </p>
-                    <div className="grid grid-cols-3 gap-2 md:grid-cols-2">
-                      {daySlots.map((s) => (
-                        <button key={s} type="button" aria-pressed={slot === s} onClick={() => setSlot(s)} className={`h-11 rounded-xl border text-sm font-semibold transition-colors ${slot === s ? "border-primary bg-primary text-white" : "border-border text-foreground hover:border-primary"}`}>
-                          {timeLabel(s, tz)}
-                        </button>
-                      ))}
+              <div className="overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+                <AnimatePresence mode="wait" initial={false}>
+                {step === "pick" && (
+                  <m.div key="pick" {...stepMotion} className="grid gap-6 md:grid-cols-[1.1fr_1fr]">
+                    <div>
+                      <div className="mb-3 flex items-center justify-between">
+                        <p className="text-sm font-semibold text-foreground">{monthName}</p>
+                        <div className="flex gap-1">
+                          <button type="button" aria-label="Previous month" disabled={!canGoBack} onClick={() => setMonth(({ y, m }) => (m === 0 ? { y: y - 1, m: 11 } : { y, m: m - 1 }))} className="h-9 w-9 rounded-lg border border-border text-foreground disabled:opacity-40">‹</button>
+                          <button type="button" aria-label="Next month" onClick={() => setMonth(({ y, m }) => (m === 11 ? { y: y + 1, m: 0 } : { y, m: m + 1 }))} className="h-9 w-9 rounded-lg border border-border text-foreground">›</button>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                        {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
+                          <span key={d} className="py-1">{d}</span>
+                        ))}
+                      </div>
+                      <div className={`mt-1 grid grid-cols-7 gap-1 ${loading ? "opacity-50" : ""}`} aria-busy={loading}>
+                        {cells.map((d, i) => {
+                          if (d === null) return <span key={`b${i}`} />;
+                          const key = ymd(month.y, month.m, d);
+                          const available = (byDay.get(key)?.length ?? 0) > 0;
+                          const selected = day === key;
+                          return (
+                            <button
+                              key={key}
+                              type="button"
+                              disabled={!available}
+                              aria-pressed={selected}
+                              aria-label={`${d} ${monthName}${available ? "" : ", no times"}`}
+                              onClick={() => {
+                                setDay(key);
+                                setSlot(null);
+                              }}
+                              className={`aspect-square rounded-xl text-sm font-medium transition-colors ${
+                                selected ? "bg-primary text-white" : available ? "bg-primary-soft text-primary-text hover:bg-primary hover:text-white" : "text-muted-foreground/50"
+                              } ${key === todayKey && !selected ? "ring-1 ring-border-strong" : ""}`}
+                            >
+                              {d}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <label className="mt-4 block text-[12px] text-muted-foreground">
+                        Times shown in
+                        <select value={tz} onChange={(e) => setTz(e.target.value)} className="mt-1 block w-full rounded-lg border border-border bg-surface px-2.5 py-2 text-[13px] text-foreground">
+                          {timeZones.map((z) => (
+                            <option key={z} value={z}>{z.replace(/_/g, " ")}</option>
+                          ))}
+                        </select>
+                      </label>
                     </div>
-                    <button type="button" disabled={!slot} onClick={() => setStep("details")} className="mt-5 flex h-12 w-full items-center justify-center rounded-xl bg-primary text-[15px] font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50">
-                      Continue
-                    </button>
-                  </>
+
+                    <div aria-live="polite">
+                      {loadError && <p className="mb-3 rounded-xl bg-danger/10 px-3 py-2 text-[13px] text-danger">{loadError}</p>}
+                      {!day ? (
+                        <p className="text-sm text-muted-foreground">{loading ? "Loading times…" : slots.length || loadError ? "Pick a highlighted day to see times." : "No times are open this month. Try the next one."}</p>
+                      ) : (
+                        <>
+                          <p className="mb-3 text-sm font-semibold text-foreground">
+                            {new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`))}
+                          </p>
+                          <div className="grid grid-cols-3 gap-2 md:grid-cols-2">
+                            {daySlots.map((s) => (
+                              <button key={s} type="button" aria-pressed={slot === s} onClick={() => setSlot(s)} className={`h-11 rounded-xl border text-sm font-semibold transition-colors ${slot === s ? "border-primary bg-primary text-white" : "border-border text-foreground hover:border-primary"}`}>
+                                {timeLabel(s, tz)}
+                              </button>
+                            ))}
+                          </div>
+                          {/* Phones: stays in view below the long list of times */}
+                          <div className="sticky -bottom-5 -mx-5 mt-3 bg-surface px-5 py-3 sm:static sm:mx-0 sm:mt-5 sm:p-0">
+                            <button type="button" disabled={!slot} onClick={() => setStep("details")} className="flex h-12 w-full items-center justify-center rounded-xl bg-primary text-[15px] font-semibold text-white transition hover:bg-primary-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50">
+                              Continue
+                            </button>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  </m.div>
                 )}
+
+                {step === "details" && slot && (
+                  <m.form key="details" {...stepMotion} onSubmit={submit} className="space-y-4">
+                    <p className="flex items-center justify-between gap-3 rounded-xl bg-tint px-4 py-3 text-sm font-medium text-foreground">
+                      <span>{longLabel(slot, tz)} <span className="font-normal text-muted-foreground">({tz.replace(/_/g, " ")})</span></span>
+                      <button type="button" onClick={() => setStep("pick")} className="text-primary-text underline underline-offset-4">Change</button>
+                    </p>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <label className="block text-[13px] font-medium text-foreground">Name
+                        <input name="name" required minLength={2} maxLength={120} autoComplete="name" defaultValue={prefill.name} className={`${inputClass} mt-1.5`} />
+                      </label>
+                      <label className="block text-[13px] font-medium text-foreground">Email
+                        <input name="email" type="email" required maxLength={254} autoComplete="email" defaultValue={prefill.email} className={`${inputClass} mt-1.5`} />
+                      </label>
+                    </div>
+                    <label className="block text-[13px] font-medium text-foreground">Project type
+                      <select name="projectType" required defaultValue={prefill.projectType && PROJECT_TYPES.includes(prefill.projectType) ? prefill.projectType : PROJECT_TYPES[0]} className={`${inputClass} mt-1.5`}>
+                        {PROJECT_TYPES.map((t) => <option key={t}>{t}</option>)}
+                      </select>
+                    </label>
+                    <label className="block text-[13px] font-medium text-foreground">What are you building?
+                      <textarea name="message" rows={4} maxLength={3000} required defaultValue={prefill.message} placeholder="A few lines about the project, goals and timeline" className={`${inputClass} mt-1.5 resize-y`} />
+                    </label>
+                    {/* Honeypot: hidden from people, bots fill it */}
+                    <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+                    {formError && <p role="alert" className="rounded-xl bg-danger/10 px-3 py-2 text-[13px] text-danger">{formError}</p>}
+                    <button type="submit" disabled={submitting} className="flex h-12 w-full items-center justify-center rounded-xl bg-primary text-[15px] font-semibold text-white transition hover:bg-primary-hover active:scale-[0.98] disabled:opacity-60">
+                      {submitting ? "Sending…" : "Request this time"}
+                    </button>
+                    <p className="text-center text-[12px] text-muted-foreground">We confirm each request by email with your Google Meet link.</p>
+                  </m.form>
+                )}
+
+                {step === "done" && slot && (
+                  <m.div key="done" {...stepMotion} className="py-6 text-center" role="status">
+                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-primary-text">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+                        <m.path d="M5 13l4 4L19 7" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={still ? { duration: 0 } : { duration: 0.45, delay: 0.25, ease: "easeOut" }} />
+                      </svg>
+                    </span>
+                    <p className="mt-4 text-lg font-semibold text-foreground">{longLabel(slot, tz)}</p>
+                    <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-body">
+                      We’ll email you once the time is confirmed, with your Google Meet link and a calendar invite.
+                    </p>
+                    <button type="button" onClick={close} className="mt-6 h-11 rounded-xl border border-border px-6 text-sm font-semibold text-foreground hover:bg-tint">Done</button>
+                  </m.div>
+                )}
+                </AnimatePresence>
               </div>
-            </div>
-          )}
 
-          {step === "details" && slot && (
-            <form onSubmit={submit} className="space-y-4">
-              <p className="flex items-center justify-between gap-3 rounded-xl bg-tint px-4 py-3 text-sm font-medium text-foreground">
-                <span>{longLabel(slot, tz)} <span className="font-normal text-muted-foreground">({tz.replace(/_/g, " ")})</span></span>
-                <button type="button" onClick={() => setStep("pick")} className="text-primary-text underline underline-offset-4">Change</button>
-              </p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="block text-[13px] font-medium text-foreground">Name
-                  <input name="name" required minLength={2} maxLength={120} autoComplete="name" defaultValue={prefill.name} className={`${inputClass} mt-1.5`} />
-                </label>
-                <label className="block text-[13px] font-medium text-foreground">Email
-                  <input name="email" type="email" required maxLength={254} autoComplete="email" defaultValue={prefill.email} className={`${inputClass} mt-1.5`} />
-                </label>
-              </div>
-              <label className="block text-[13px] font-medium text-foreground">Project type
-                <select name="projectType" required defaultValue={prefill.projectType && PROJECT_TYPES.includes(prefill.projectType) ? prefill.projectType : PROJECT_TYPES[0]} className={`${inputClass} mt-1.5`}>
-                  {PROJECT_TYPES.map((t) => <option key={t}>{t}</option>)}
-                </select>
-              </label>
-              <label className="block text-[13px] font-medium text-foreground">What are you building?
-                <textarea name="message" rows={4} maxLength={3000} required defaultValue={prefill.message} placeholder="A few lines about the project, goals and timeline" className={`${inputClass} mt-1.5 resize-y`} />
-              </label>
-              {/* Honeypot: hidden from people, bots fill it */}
-              <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-              {formError && <p role="alert" className="rounded-xl bg-danger/10 px-3 py-2 text-[13px] text-danger">{formError}</p>}
-              <button type="submit" disabled={submitting} className="flex h-12 w-full items-center justify-center rounded-xl bg-primary text-[15px] font-semibold text-white transition-colors hover:bg-primary-hover disabled:opacity-60">
-                {submitting ? "Sending…" : "Request this time"}
-              </button>
-              <p className="text-center text-[12px] text-muted-foreground">We confirm each request by email with your Google Meet link.</p>
-            </form>
-          )}
-
-          {step === "done" && slot && (
-            <div className="py-6 text-center" role="status">
-              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-2xl text-primary-text">✓</span>
-              <p className="mt-4 text-lg font-semibold text-foreground">{longLabel(slot, tz)}</p>
-              <p className="mx-auto mt-2 max-w-sm text-[15px] leading-relaxed text-body">
-                We’ll email you once the time is confirmed, with your Google Meet link and a calendar invite.
-              </p>
-              <button type="button" onClick={close} className="mt-6 h-11 rounded-xl border border-border px-6 text-sm font-semibold text-foreground hover:bg-tint">Done</button>
-            </div>
-          )}
-        </div>
-
-      </div>
-    </div>
+            </m.div>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

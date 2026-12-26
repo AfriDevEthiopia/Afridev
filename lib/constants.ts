@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
       "Studio-quality voice synthesis in 40+ languages",
       "Multi-layer video editing with professional transitions",
     ],
-    image: "/images/projects/smartaivideo-cover.jpg",
+    image: "/images/projects/smartaivideo-hero.jpg",
     link: "https://smartaivideo.ai/",
   },
   {
@@ -54,59 +54,85 @@ export const PROJECTS: Project[] = [
       "3x more conversions with personalized follow-up calls",
       "Professional voice quality that builds credibility",
     ],
-    image: "/images/projects/investorcallback-cover.jpg",
+    image: "/images/projects/investorcallback-hero.jpg",
     link: "https://investorcallback.com/",
   },
 ];
 
+// Excerpts of real Upwork reviews, strongest first. Any word we swap (a name or pronoun for AfriDev)
+// goes in [brackets] and a cut in the middle is marked with …; never reword the rest.
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: "1",
-    project: "Database and Frontend Development with Postgres SQL and Streamlit",
+    project: "Full stack development",
     rating: 5,
-    period: "Nov 9, 2025 - Nov 26, 2025",
+    period: "Oct 2026",
     quote:
-      "I had a fantastic experience with Tamirat. He was highly professional, incredibly easy to work with, and delivered top-notch results. The quality of his work was excellent. Highly recommended!",
+      "[AfriDev] does incredible work, is very resourceful, and is very intelligent. For anybody looking for full-stack development, AI automations, or anything technical, I strongly, strongly recommend using [AfriDev]. You will not be disappointed.",
   },
   {
     id: "2",
-    project: "AI, LLM & Automations for our platform",
+    project: "Set up MCP Servers for Cursor: n8n + ClickUp",
     rating: 5,
-    period: "Oct 17, 2025 - Nov 6, 2025",
+    period: "Dec 2025",
     quote:
-      "Fantastic Guy with a great team of people very efficient and thorough in his work and a proper gentleman",
+      "[AfriDev] solved our problems and went absolutely above and beyond. … [They] will do whatever it takes to get a project done. We absolutely love [them] and we will hire [them] over and over and over again.",
   },
   {
     id: "3",
-    project: "Python Coder Needed for Script Adjustments and Modifications",
+    project: "Skilled Full Stack Software Engineer",
     rating: 5,
-    period: "Aug 15, 2025 - Oct 15, 2025",
+    period: "Feb 2026",
     quote:
-      "Fantastic guy to work with absolute pleasure, patience and very professional",
+      "[AfriDev] quickly understands complex requirements, communicates clearly, and takes full ownership of the project. [Their] problem-solving skills and efficiency made a significant impact on our workflow.",
   },
   {
     id: "4",
-    project: "Backend vibe coder needed",
+    project: "Full-Stack Engineer with AI chatbot Integration Experience",
     rating: 5,
-    period: "Jul 26, 2025 - Sep 6, 2025",
+    period: "Jul 2025",
     quote:
-      "Your clear communication, professionalism, and collaborative approach made the project smooth and enjoyable. I truly appreciate the trust and support, and I would be more than happy to work with you again.",
+      "[AfriDev’s] expertise in AI chatbot integration was clearly demonstrated throughout the project. [AfriDev] delivered high-quality work on time and communicated effectively at every stage.",
   },
   {
     id: "5",
-    project: "Full-Stack Engineer with AI chatbot Integration Experience",
+    project: "Bug fix",
     rating: 5,
-    period: "Jul 15, 2025 - Jul 16, 2025",
+    period: "May 2026",
     quote:
-      "Tamirat is exceptionally talented and consistently exceeded our expectations. His expertise in AI chatbot integration was clearly demonstrated throughout the project. He delivered high-quality work on time and communicated effectively.",
+      "Fantastic developer who went above and beyond to provide an innovative solution for our technical problems/bugs. Would highly recommend to anyone serious about a project.",
   },
   {
     id: "6",
+    project: "Database and Frontend Development with Postgres SQL and Streamlit",
+    rating: 5,
+    period: "Dec 2025",
+    quote:
+      "[AfriDev] understood the requirements quickly, delivered clean and well-structured work, and made the entire process smooth and stress-free. I’d confidently recommend [them] to anyone.",
+  },
+  {
+    id: "7",
     project: "EuroStack - MVP",
     rating: 5,
-    period: "Jun 21, 2025 - Jun 21, 2025",
+    period: "Jun 2025",
     quote:
-      "I had a great experience working with Tamirat! From the very beginning, communication was smooth and professional. The quality of the design work exceeded expectations – clean, modern, and fully aligned with our vision.",
+      "From the very beginning, communication was smooth and professional. The quality of the design work exceeded expectations – clean, modern, and fully aligned with the project vision. [AfriDev] was responsive, reliable, and very easy to collaborate with.",
+  },
+  {
+    id: "8",
+    project: "Fix bug in web application",
+    rating: 5,
+    period: "Feb 2026",
+    quote:
+      "Great developer. Super quick and goes above and beyond. Never felt annoyed when I had a lot of feedback to provide, which is the mark of a great software engineer.",
+  },
+  {
+    id: "9",
+    project: "Database and Frontend Development with Postgres SQL and Streamlit",
+    rating: 5,
+    period: "Nov 2025",
+    quote:
+      "[AfriDev] was highly professional, incredibly easy to work with, and delivered top-notch results. The quality of [their] work was excellent. Highly recommended!",
   },
 ];
 
