@@ -31,14 +31,15 @@ const COLUMNS = [
   },
 ];
 
-const SOCIAL = [
-  { label: "AfriDev on GitHub", href: LINKS.github, icon: GithubIcon },
-  { label: "AfriDev on LinkedIn", href: LINKS.linkedin, icon: LinkedinIcon },
-  { label: "AfriDev on TikTok", href: LINKS.tiktok, icon: TiktokIcon },
-  { label: "AfriDev on Instagram", href: LINKS.instagram, icon: InstagramIcon },
-  { label: "AfriDev on X", href: LINKS.x, icon: XIcon },
-  { label: "AfriDev on YouTube", href: LINKS.youtube, icon: YoutubeIcon },
-  { label: "AfriDev on Upwork", href: LINKS.upwork, icon: UpworkIcon },
+// Each network's own brand color. GitHub and X are black by design; TikTok adds its cyan and red edges.
+const SOCIAL: { label: string; href: string; icon: typeof GithubIcon; color: string; fill?: string; filter?: string }[] = [
+  { label: "AfriDev on GitHub", href: LINKS.github, icon: GithubIcon, color: "#181717" },
+  { label: "AfriDev on LinkedIn", href: LINKS.linkedin, icon: LinkedinIcon, color: "#0A66C2" },
+  { label: "AfriDev on TikTok", href: LINKS.tiktok, icon: TiktokIcon, color: "#000000", filter: "drop-shadow(-0.6px -0.6px 0 #25F4EE) drop-shadow(0.6px 0.6px 0 #FE2C55)" },
+  { label: "AfriDev on Instagram", href: LINKS.instagram, icon: InstagramIcon, color: "#E4405F", fill: "url(#instagram-gradient)" },
+  { label: "AfriDev on X", href: LINKS.x, icon: XIcon, color: "#000000" },
+  { label: "AfriDev on YouTube", href: LINKS.youtube, icon: YoutubeIcon, color: "#FF0000" },
+  { label: "AfriDev on Upwork", href: LINKS.upwork, icon: UpworkIcon, color: "#14A800" },
 ];
 
 export function SiteFooter() {
@@ -54,17 +55,28 @@ export function SiteFooter() {
             Software agency building web, mobile and AI products for startups and tech teams. Based in Addis Ababa,
             working with clients worldwide.
           </p>
+          <svg width="0" height="0" className="absolute" aria-hidden="true">
+            <defs>
+              <linearGradient id="instagram-gradient" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#FEDA75" />
+                <stop offset="0.25" stopColor="#FA7E1E" />
+                <stop offset="0.5" stopColor="#D62976" />
+                <stop offset="0.75" stopColor="#962FBF" />
+                <stop offset="1" stopColor="#4F5BD5" />
+              </linearGradient>
+            </defs>
+          </svg>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {SOCIAL.map(({ label, href, icon: Icon }) => (
+            {SOCIAL.map(({ label, href, icon: Icon, color, fill = "currentColor", filter }) => (
               <li key={label}>
                 <a
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary-text"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border transition-colors hover:border-primary"
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4" fill={fill} style={{ color, filter }} />
                 </a>
               </li>
             ))}
