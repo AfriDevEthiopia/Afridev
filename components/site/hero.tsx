@@ -19,7 +19,7 @@ export function Hero() {
             </div>
 
             <h1 className="enter-solid mt-5 text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.035em] text-foreground text-balance sm:mt-6 sm:text-5xl sm:leading-[1.04] md:text-5xl lg:text-[3.6rem] lg:leading-[1.02]">
-              We build web, mobile and <span className="text-primary sm:whitespace-nowrap">AI products</span> for startups
+              We build web, mobile and <span className="text-primary sm:whitespace-nowrap">AI products</span> that businesses run on
             </h1>
             <p style={{ "--enter-delay": "120ms" } as CSSProperties} className="enter mt-5 max-w-xl text-base leading-relaxed text-body text-pretty sm:mt-6 sm:text-lg">{AGENCY_DESCRIPTION}</p>
 

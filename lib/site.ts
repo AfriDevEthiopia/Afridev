@@ -37,7 +37,7 @@ export const NAV_ITEMS = [
 ];
 
 export const AGENCY_DESCRIPTION =
-  "We help startups and tech teams turn complex ideas into cloud\u2011native, scalable, and AI\u2011powered applications.";
+  "AfriDev designs and builds web, mobile and AI systems for companies, schools and startups, from first idea to launch and support.";
 
 export const TRACK_RECORD = [
   { value: "Top Rated", label: "Upwork agency status" },
