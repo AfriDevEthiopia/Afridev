@@ -31,7 +31,7 @@ export function Team() {
           </figure>
         </div>
 
-        <aside data-reveal="" className="rounded-2xl border border-border bg-surface p-6 sm:p-8 md:self-end">
+        <aside data-reveal="" className="md:self-end">
           <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-primary-text">Careers</p>
           <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">We’re hiring engineers</h3>
           <p className="mt-2.5 text-sm leading-relaxed text-body sm:mt-3 sm:text-[15px]">

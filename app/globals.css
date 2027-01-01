@@ -213,3 +213,51 @@ summary:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Styled dropdown list. Browsers without base-select keep their native picker. */
+@supports (appearance: base-select) {
+  .styled-select,
+  .styled-select::picker(select) {
+    appearance: base-select;
+  }
+  .styled-select::picker-icon {
+    display: none;
+  }
+  .styled-select::picker(select) {
+    width: anchor-size(width);
+    position-try-order: normal;
+    margin-block: 8px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px -12px rgb(15 23 42 / 0.18);
+  }
+  .styled-select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 15px;
+    color: var(--foreground);
+    cursor: pointer;
+    outline: none;
+  }
+  .styled-select option[value=""] {
+    display: none;
+  }
+  .styled-select option:hover,
+  .styled-select option:focus-visible {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+  }
+  .styled-select option:checked {
+    font-weight: 600;
+    color: var(--primary-text);
+  }
+  .styled-select option::checkmark {
+    order: 1;
+  }
+}

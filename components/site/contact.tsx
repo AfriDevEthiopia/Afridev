@@ -8,7 +8,7 @@ import { bookingEnabled, openBooking } from "./booking-modal";
 import { SectionHeading } from "./section-heading";
 
 const inputClass =
-  "w-full rounded-xl border border-border bg-surface px-3.5 py-3 text-base text-foreground placeholder:text-muted-foreground outline-none transition-shadow focus:border-primary focus:ring-4 focus:ring-primary-soft sm:px-4 sm:text-[15px]";
+  "w-full rounded-none border-0 border-b border-foreground/25 bg-transparent px-0 py-2.5 text-base text-foreground placeholder:text-muted-foreground outline-none transition-[border-color,box-shadow] hover:border-foreground/50 focus:border-primary focus:shadow-[0_1px_0_0_var(--primary)]";
 
 export function Contact() {
   const [sent, setSent] = useState(false);
@@ -89,7 +89,7 @@ export function Contact() {
           </ul>
         </div>
 
-        <div data-reveal="" className="rounded-2xl border border-border bg-surface p-5 shadow-md sm:p-8">
+        <div data-reveal="">
           {sent ? (
             <div className="flex h-full flex-col justify-center py-10" role="status">
               <p className="inline-flex items-center gap-2 text-sm font-medium text-emerald-700">
@@ -134,9 +134,9 @@ export function Contact() {
                 started.current = true;
                 track("contact_start");
               }}
-              className="space-y-5"
+              className="space-y-7"
             >
-              <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+              <div className="grid gap-7 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
                 <Field label="Name" htmlFor="name">
                   <input
                     id="name"
@@ -166,16 +166,16 @@ export function Contact() {
                     name="subject"
                     required
                     defaultValue=""
-                    className={`${inputClass} appearance-none pr-10`}
+                    className={`${inputClass} styled-select appearance-none pr-8 invalid:text-muted-foreground`}
                   >
                     <option value="" disabled>
                       Choose a project type
                     </option>
                     {PROJECT_TYPES.map((type) => (
-                      <option key={type}>{type}</option>
+                      <option key={type} className="text-foreground">{type}</option>
                     ))}
                   </select>
-                  <ChevronDownIcon className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <ChevronDownIcon className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 </div>
               </Field>
               <Field label="Project details" htmlFor="message">
@@ -183,7 +183,7 @@ export function Contact() {
                   id="message"
                   name="message"
                   required
-                  rows={5}
+                  rows={4}
                   placeholder="What are you building, and what does success look like?"
                   className={`${inputClass} resize-y`}
                 />
@@ -221,7 +221,7 @@ export function Contact() {
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-2 block text-sm font-medium text-foreground">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-foreground">
         {label}
       </label>
       {children}
