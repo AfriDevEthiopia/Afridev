@@ -66,7 +66,7 @@ export function ReviewsSlider({ reviews }: { reviews: Testimonial[] }) {
               aria-hidden={index >= reviews.length || undefined}
               className="flex w-full shrink-0 snap-start flex-col border-t border-border pt-6 sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-5rem)/3)]"
             >
-              <div className="flex gap-0.5 text-amber-500" role="img" aria-label={`Rated ${review.rating} out of 5`}>
+              <div className="flex gap-0.5 text-[#14A800]" role="img" aria-label={`Rated ${review.rating} out of 5`}>
                 {Array.from({ length: review.rating }, (_, i) => (
                   <StarIcon key={i} className="h-4 w-4" />
                 ))}
