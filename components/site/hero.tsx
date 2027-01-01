@@ -12,9 +12,9 @@ export function Hero() {
             <div className="enter flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-[13px]">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-700">
                 <StarIcon className="h-3.5 w-3.5" />
-                Top Rated on Upwork
+                Software company
               </span>
-              <span className="text-muted-foreground">Software agency · Addis Ababa · Founded 2025</span>
+              <span className="text-muted-foreground">Addis Ababa · Founded 2025</span>
             </div>
 
             <h1 className="enter-solid mt-5 text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.035em] text-foreground text-balance sm:mt-6 sm:text-5xl sm:leading-[1.04] md:text-5xl lg:text-[3.6rem] lg:leading-[1.02]">
