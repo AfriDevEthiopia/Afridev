@@ -11,7 +11,7 @@ const CATEGORY: Record<string, string> = {
 };
 
 // Show the strongest work first
-const ORDER = ["agentx", "smartvid", "leadconnector", "masscardrequests"];
+const ORDER = ["agentx", "passa", "leadconnector", "masscardrequests"];
 
 export function Work() {
   const projects = PROJECTS.filter(
@@ -25,7 +25,7 @@ export function Work() {
           eyebrow="Our work"
           id="work-title"
           title="Products we’ve shipped"
-          description="A selection of recent client work across AI and web."
+          description="A selection of recent work across AI and web."
         />
         <ul className="mt-12 grid gap-x-8 gap-y-12 sm:mt-14 sm:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
           {projects.map((project, index) => (

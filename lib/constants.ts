@@ -30,18 +30,18 @@ export const PROJECTS: Project[] = [
     link: "https://masscardrequests.com/",
   },
   {
-    id: "smartvid",
-    title: "SmartVid AI",
+    id: "passa",
+    title: "Passa",
     type: "Web Application",
     description:
-      "Enterprise-grade AI video creation platform. From concept to finished video in minutes with AI script generation, professional voiceover in 40+ languages, and advanced compositing.",
+      "An exit exam preparation platform for Ethiopian university students. Practice by course, sit timed mock exams in the real exam format, and track progress on the web and on Android.",
     features: [
-      "AI-powered script generation with industry-specific terminology",
-      "Studio-quality voice synthesis in 40+ languages",
-      "Multi-layer video editing with professional transitions",
+      "Full-length mock exams with 100 questions in 180 minutes",
+      "Practice by course topic, with explanations and review of past mistakes",
+      "Telebirr payments with automatic receipt verification",
     ],
-    image: "/images/projects/smartaivideo-hero.jpg",
-    link: "https://smartaivideo.ai/",
+    image: "/images/projects/passa-cover.jpg",
+    link: "https://passa.afridev.io/",
   },
   {
     id: "leadconnector",
