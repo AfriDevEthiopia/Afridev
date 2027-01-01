@@ -39,13 +39,6 @@ export const NAV_ITEMS = [
 export const AGENCY_DESCRIPTION =
   "AfriDev designs and builds web, mobile and AI systems for companies, schools and startups, from first idea to launch and support.";
 
-export const TRACK_RECORD = [
-  { value: "Top Rated", label: "Upwork agency status" },
-  { value: "100%", label: "Job success score" },
-  { value: "16", label: "Client projects delivered" },
-  { value: "7", label: "Engineers on the team" },
-];
-
 export const SERVICES = [
   {
     title: "Full-stack web development",

@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
-import { AGENCY_DESCRIPTION, TRACK_RECORD } from "@/lib/site";
-import { CountUp } from "./count-up";
+import { AGENCY_DESCRIPTION } from "@/lib/site";
 import { ArrowRightIcon, StarIcon } from "./icons";
 import { IntroVideo } from "./intro-video";
 
@@ -45,22 +44,6 @@ export function Hero() {
             <IntroVideo />
           </div>
         </div>
-
-        <dl style={{ "--enter-delay": "280ms" } as CSSProperties} className="enter mt-12 grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-surface sm:mt-16 md:grid-cols-4">
-          {TRACK_RECORD.map((item, index) => (
-            <div
-              key={item.label}
-              className={`flex flex-col-reverse justify-end gap-1 border-border px-3.5 py-4 sm:px-6 sm:py-5 ${
-                index % 2 === 0 ? "border-r md:border-r" : ""
-              } ${index < 2 ? "border-b md:border-b-0" : ""} ${
-                index === 1 ? "md:border-r" : ""
-              } ${index === 3 ? "border-r-0" : ""}`}
-            >
-              <dt className="text-xs text-muted-foreground sm:text-[13px]">{item.label}</dt>
-              <dd className="text-xl font-semibold tabular-nums tracking-tight text-foreground sm:text-2xl"><CountUp value={item.value} /></dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </header>
   );
