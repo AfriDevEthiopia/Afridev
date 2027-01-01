@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { LINKS } from "@/lib/site";
+import { CurrentYear } from "./current-year";
 import { GithubIcon, InstagramIcon, LinkedinIcon, TiktokIcon, UpworkIcon, XIcon, YoutubeIcon } from "./icons";
 
 const COLUMNS = [
@@ -108,7 +109,7 @@ export function SiteFooter() {
 
       <div className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
-          <p className="text-xs text-muted-foreground sm:text-[13px]">© {new Date().getFullYear()} AfriDev. All rights reserved.</p>
+          <p className="text-xs text-muted-foreground sm:text-[13px]">© <CurrentYear buildYear={new Date().getFullYear()} /> AfriDev. All rights reserved.</p>
         </div>
       </div>
     </footer>
